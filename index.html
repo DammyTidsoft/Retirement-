@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mr Adeeko Adeoye — 60th Birthday &amp; Statutory Retirement</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            royalBlack: '#0B0B0D',
+            obsidian: '#121318',
+            deepNavy: '#0D1B3E',
+            goldPrimary: '#D4AF37',
+            goldLight: '#F3D06B',
+            goldDark: '#9E7B1C',
+            asoYellow: '#FACC15',
+          },
+          fontFamily: {
+            display: ['Cinzel', 'serif'],
+            serif: ['Cormorant Garamond', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Custom gold foil text & metallic accents */
+    .gold-foil-text {
+      background: linear-gradient(135deg, #bf953f 0%, #fcf6ba 28%, #b38728 55%, #fbf5b7 80%, #aa771c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .gold-gradient-bg {
+      background: linear-gradient(135deg, #c59b27 0%, #f3d06b 50%, #b5891e 100%);
+    }
+
+    .gold-border-glow {
+      box-shadow: 0 0 28px rgba(212, 175, 55, 0.14);
+    }
+
+    /* Subtle watercolor / marble atmospheric background */
+    .hero-backdrop {
+      background-color: #0B0B0D;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(13, 27, 62, 0.72) 0%, transparent 45%),
+        radial-gradient(circle at 88% 22%, rgba(212, 175, 55, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(13, 27, 62, 0.6) 0%, transparent 55%);
+    }
+
+    .invitation-card-bg {
+      background-color: #0B0B0D;
+      background-image:
+        radial-gradient(circle at 0% 0%, rgba(255, 255, 255, 0.05) 0%, transparent 38%),
+        radial-gradient(circle at 100% 100%, rgba(255, 255, 255, 0.04) 0%, transparent 40%),
+        radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.06) 0%, transparent 70%);
+    }
+
+    /* Decorative gold divider line */
+    .ornament-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .ornament-divider::before,
+    .ornament-divider::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      max-width: 110px;
+      background: linear-gradient(90deg, transparent, #D4AF37, transparent);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B0B0D;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3a3118;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D4AF37;
+    }
+  </style>
+</head>
+<body class="bg-royalBlack text-white font-sans antialiased selection:bg-goldPrimary selection:text-royalBlack overflow-x-hidden">
+
+  <!-- Toast Notification Banner (Replaces alert) -->
+  <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-obsidian border border-goldPrimary/70 text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 max-w-sm">
+      <span class="w-8 h-8 rounded-full gold-gradient-bg text-royalBlack flex items-center justify-center shrink-0 font-bold">✓</span>
+      <p id="toast-message" class="text-sm font-medium text-gray-100">Action completed.</p>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-royalBlack/90 backdrop-blur-md border-b border-goldPrimary/20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <span class="w-9 h-9 rounded-full border border-goldPrimary/60 bg-deepNavy/60 flex items-center justify-center font-display font-bold text-goldLight text-sm group-hover:border-goldLight transition">
+          60
+        </span>
+        <div class="leading-tight">
+          <span class="block font-display text-xs sm:text-sm tracking-widest text-goldLight uppercase font-semibold">Mr Adeeko Adeoye</span>
+          <span class="block text-[11px] text-gray-400 tracking-wider">11 • 01 • 2027</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-gray-300">
+        <a href="#countdown" class="hover:text-goldLight transition">Countdown</a>
+        <a href="#invitation" class="hover:text-goldLight transition">Invitation</a>
+        <a href="#details" class="hover:text-goldLight transition">Ceremony &amp; Dress Code</a>
+        <a href="#program" class="hover:text-goldLight transition">Program</a>
+        <a href="#wishes" class="px-4 py-2 rounded-full border border-goldPrimary/50 text-goldLight hover:bg-goldPrimary hover:text-royalBlack transition font-semibold">
+          Send Wishes
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl border border-goldPrimary/30 text-goldLight hover:bg-white/5 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Nav -->
+    <div id="mobile-menu" class="hidden md:hidden bg-obsidian border-b border-goldPrimary/20 px-4 pt-2 pb-5 space-y-2">
+      <a href="#countdown" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-gray-200 hover:bg-white/5 hover:text-goldLight">Countdown</a>
+      <a href="#invitation" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-gray-200 hover:bg-white/5 hover:text-goldLight">Digital Invitation</a>
+      <a href="#details" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-gray-200 hover:bg-white/5 hover:text-goldLight">Ceremony &amp; Dress Code</a>
+      <a href="#program" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-gray-200 hover:bg-white/5 hover:text-goldLight">Program of Event</a>
+      <a href="#wishes" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-goldLight font-semibold bg-goldPrimary/10 border border-goldPrimary/30">Goodwill Wall &amp; Wishes</a>
+    </div>
+  </header>
+
+  <!-- 1. HERO SECTION & LIVE COUNTDOWN -->
+  <section id="top" class="hero-backdrop relative pt-12 pb-20 sm:pt-16 sm:pb-24 px-4 sm:px-6 lg:px-8 border-b border-goldPrimary/20 overflow-hidden">
+    <!-- Decorative corner rings -->
+    <div class="pointer-events-none absolute -top-24 -left-24 w-72 h-72 rounded-full border border-goldPrimary/10"></div>
+    <div class="pointer-events-none absolute -bottom-32 -right-24 w-96 h-96 rounded-full border border-deepNavy/80"></div>
+
+    <div class="max-w-5xl mx-auto text-center relative z-10">
+      <!-- Top Pill Badge -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-deepNavy/70 border border-goldPrimary/40 text-goldLight text-xs sm:text-sm tracking-widest uppercase mb-6">
+        <span class="w-2 h-2 rounded-full bg-asoYellow animate-pulse"></span>
+        A Life of Impact • 1967 – 2027
+      </div>
+
+      <!-- Main Event Heading -->
+      <p class="font-serif italic text-xl sm:text-2xl text-goldLight/90 mb-2">
+        Celebrating Sixty Years of Grace &amp; Meritorious Service
+      </p>
+      <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold tracking-wide leading-tight mb-4">
+        <span class="gold-foil-text">60th Birthday &amp; Statutory Retirement</span>
+      </h1>
+      <p class="font-display text-xl sm:text-3xl text-white tracking-widest uppercase font-semibold mb-4">
+        Mr Adeeko Adeoye
+      </p>
+      <p class="max-w-2xl mx-auto text-sm sm:text-base text-gray-300 leading-relaxed mb-10">
+        Honoring a distinguished career in the <span class="text-white font-semibold">Ogun State Teaching Service Commission (TESCOM)</span> — celebrating decades of wisdom, leadership, and mentorship.
+      </p>
+
+      <!-- Live Countdown Timer Card -->
+      <div id="countdown" class="max-w-3xl mx-auto bg-obsidian/90 border border-goldPrimary/35 rounded-3xl p-6 sm:p-8 gold-border-glow mb-10">
+        <div class="ornament-divider mb-5">
+          <span class="text-xs uppercase tracking-[0.25em] text-goldLight font-semibold">Countdown to Ceremony</span>
+        </div>
+
+        <div id="countdown-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5">
+          <!-- Days -->
+          <div class="bg-royalBlack/90 border border-goldPrimary/25 rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-center">
+            <span id="cd-days" class="font-display text-3xl sm:text-5xl font-bold gold-foil-text tabular-nums">--</span>
+            <span class="text-[11px] sm:text-xs uppercase tracking-[0.2em] text-gray-400 mt-1.5">Days</span>
+          </div>
+          <!-- Hours -->
+          <div class="bg-royalBlack/90 border border-goldPrimary/25 rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-center">
+            <span id="cd-hours" class="font-display text-3xl sm:text-5xl font-bold gold-foil-text tabular-nums">--</span>
+            <span class="text-[11px] sm:text-xs uppercase tracking-[0.2em] text-gray-400 mt-1.5">Hours</span>
+          </div>
+          <!-- Minutes -->
+          <div class="bg-royalBlack/90 border border-goldPrimary/25 rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-center">
+            <span id="cd-minutes" class="font-display text-3xl sm:text-5xl font-bold gold-foil-text tabular-nums">--</span>
+            <span class="text-[11px] sm:text-xs uppercase tracking-[0.2em] text-gray-400 mt-1.5">Minutes</span>
+          </div>
+          <!-- Seconds -->
+          <div class="bg-royalBlack/90 border border-goldPrimary/25 rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-center">
+            <span id="cd-seconds" class="font-display text-3xl sm:text-5xl font-bold gold-foil-text tabular-nums">--</span>
+            <span class="text-[11px] sm:text-xs uppercase tracking-[0.2em] text-gray-400 mt-1.5">Seconds</span>
+          </div>
+        </div>
+
+        <p id="countdown-status" class="mt-5 text-xs sm:text-sm text-gray-300">
+          Monday, January 11, 2027 • <span class="text-goldLight font-medium">10:00 AM Prompt (WAT)</span> • Anglican Grammar School Senior (School Hall)
+        </p>
+      </div>
+
+      <!-- Tribute Quote Inspired by Banner -->
+      <div class="max-w-3xl mx-auto bg-gradient-to-r from-deepNavy/40 via-obsidian/80 to-deepNavy/40 border border-white/10 rounded-3xl p-6 sm:p-8">
+        <svg class="w-8 h-8 text-goldPrimary/60 mx-auto mb-3" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
+        </svg>
+        <blockquote class="font-serif italic text-lg sm:text-2xl text-gray-100 leading-relaxed">
+          “Your wisdom, leadership and dedication continue to inspire and positively impact many lives. May God grant you more years of good health, strength and greater impact in the days ahead.”
+        </blockquote>
+        <p class="mt-4 text-xs uppercase tracking-[0.25em] text-goldLight font-semibold">
+          With Love, Respect and Appreciation
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. DIGITAL INVITATION CARD SECTION -->
+  <section id="invitation" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-obsidian/60 border-b border-goldPrimary/15">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-10">
+        <span class="text-xs uppercase tracking-[0.25em] text-goldLight font-semibold">Official E-Card</span>
+        <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mt-2">Digital Invitation Card</h2>
+      </div>
+
+      <!-- Luxury Black, Gold & White Invitation Card -->
+      <div class="invitation-card-bg rounded-[2rem] p-3 sm:p-5 border border-goldPrimary/40 shadow-2xl gold-border-glow">
+        <div class="rounded-[1.5rem] border-2 border-goldPrimary/70 px-5 py-10 sm:px-12 sm:py-14 text-center relative">
+          <!-- Top Flourish -->
+          <div class="ornament-divider mb-6">
+            <span class="text-goldLight text-xl">⚜</span>
+          </div>
+
+          <p class="text-sm sm:text-base text-gray-200 tracking-wide mb-6">
+            You are cordially invited to the
+          </p>
+
+          <!-- 60th Birthday Display -->
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-3 mb-2">
+            <div class="relative inline-flex items-start">
+              <span class="font-display text-6xl sm:text-8xl font-extrabold gold-foil-text leading-none">60</span>
+              <span class="font-serif italic text-xl sm:text-2xl text-goldLight font-bold mt-1 ml-0.5">th</span>
+            </div>
+            <span class="font-display text-3xl sm:text-5xl font-bold text-white tracking-wide">Birthday</span>
+          </div>
+
+          <div class="ornament-divider my-4">
+            <span class="text-xs uppercase tracking-[0.3em] text-gray-300 font-semibold">AND</span>
+          </div>
+
+          <h3 class="font-serif italic text-4xl sm:text-6xl font-semibold text-white mb-2">
+            Statutory Retirement
+          </h3>
+          <p class="text-xs sm:text-sm italic text-goldLight mb-6">from the</p>
+
+          <!-- TESCOM Pill -->
+          <div class="inline-block px-5 py-2 rounded-full border border-goldPrimary/60 bg-royalBlack/80 mb-6">
+            <span class="text-xs sm:text-sm font-semibold tracking-wide text-white">
+              Ogun State Teaching Service Commission <span class="text-goldLight">(TESCOM)</span>
+            </span>
+          </div>
+
+          <div class="ornament-divider mb-3">
+            <span class="text-xs uppercase tracking-[0.3em] text-gray-400">OF</span>
+          </div>
+
+          <!-- Honoree Name -->
+          <h4 class="font-display text-2xl sm:text-4xl font-bold text-white tracking-wider uppercase mb-8">
+            MR ADEEKO ADEOYE
+          </h4>
+
+          <!-- Event Key Info Columns -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 py-6 border-y border-goldPrimary/30 text-center">
+            <!-- Date -->
+            <div class="flex flex-col items-center">
+              <div class="w-10 h-10 rounded-full bg-goldPrimary/15 border border-goldPrimary/40 flex items-center justify-center text-goldLight mb-2.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <span class="text-[11px] uppercase tracking-widest text-goldLight font-semibold">Date</span>
+              <span class="text-sm sm:text-base font-bold text-white mt-1">Monday</span>
+              <span class="text-xs sm:text-sm text-gray-300">January 11, 2027</span>
+            </div>
+
+            <!-- Time -->
+            <div class="flex flex-col items-center md:border-x md:border-goldPrimary/30 px-4">
+              <div class="w-10 h-10 rounded-full bg-goldPrimary/15 border border-goldPrimary/40 flex items-center justify-center text-goldLight mb-2.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <span class="text-[11px] uppercase tracking-widest text-goldLight font-semibold">Time</span>
+              <span class="text-sm sm:text-base font-bold text-white mt-1">10:00 AM</span>
+              <span class="text-xs sm:text-sm text-gray-300">Prompt</span>
+            </div>
+
+            <!-- Venue -->
+            <div class="flex flex-col items-center">
+              <div class="w-10 h-10 rounded-full bg-goldPrimary/15 border border-goldPrimary/40 flex items-center justify-center text-goldLight mb-2.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+              <span class="text-[11px] uppercase tracking-widest text-goldLight font-semibold">Venue</span>
+              <span class="text-sm sm:text-base font-bold text-white mt-1">Anglican Grammar School Senior</span>
+              <span class="text-xs sm:text-sm text-gray-300">(School Hall)</span>
+            </div>
+          </div>
+
+          <!-- Welcome & Prayer Note Box -->
+          <div class="mt-8 relative pt-5">
+            <span class="inline-block px-5 py-1 rounded-full gold-gradient-bg text-royalBlack font-display text-xs sm:text-sm font-bold tracking-widest uppercase shadow-md mb-3">
+              Welcome
+            </span>
+            <div class="border border-goldPrimary/40 rounded-2xl p-5 sm:p-6 bg-royalBlack/60">
+              <p class="font-serif italic text-base sm:text-xl text-gray-100 leading-relaxed">
+                “With hearts full of gratitude to God for a fulfilled career and a blessed 60th year, we joyfully welcome you to share in our thanksgiving and celebration.”
+              </p>
+
+              <!-- Dress Code Badge with Swatches -->
+              <div class="mt-5 pt-4 border-t border-goldPrimary/25 flex flex-col sm:flex-row items-center justify-center gap-3">
+                <span class="text-xs sm:text-sm font-semibold text-goldLight">
+                  Dress Code: <span class="text-white">Yellow on Black and White Aso Ebi</span>
+                </span>
+                <div class="flex items-center gap-2" aria-label="Dress code color swatches: Yellow, Black, White">
+                  <span title="Yellow" class="w-5 h-5 rounded-full bg-asoYellow border border-white/50 shadow"></span>
+                  <span title="Black" class="w-5 h-5 rounded-full bg-black border border-goldPrimary/70 shadow"></span>
+                  <span title="White" class="w-5 h-5 rounded-full bg-white border border-gray-400 shadow"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Invitation Action Buttons -->
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <button id="download-ics-btn" class="w-full sm:w-auto px-6 py-3.5 rounded-full gold-gradient-bg text-royalBlack font-semibold text-sm flex items-center justify-center gap-2.5 shadow-lg hover:brightness-110 transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          Add to Calendar (.ics)
+        </button>
+
+        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=60th+Birthday+%26+Statutory+Retirement+of+Mr+Adeeko+Adeoye&dates=20270111T090000Z/20270111T140000Z&details=Celebrating+the+60th+Birthday+and+Statutory+Retirement+from+Ogun+State+Teaching+Service+Commission+(TESCOM)+of+Mr+Adeeko+Adeoye.+Dress+Code:+Yellow+on+Black+and+White+Aso+Ebi.&location=Anglican+Grammar+School+Senior+(School+Hall)" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-6 py-3.5 rounded-full bg-deepNavy border border-goldPrimary/50 text-white font-semibold text-sm flex items-center justify-center gap-2.5 hover:bg-deepNavy/80 hover:border-goldLight transition">
+          <svg class="w-5 h-5 text-goldLight" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          </svg>
+          Google Calendar
+        </a>
+
+        <button id="copy-invite-btn" class="w-full sm:w-auto px-6 py-3.5 rounded-full bg-obsidian border border-goldPrimary/50 text-goldLight font-semibold text-sm flex items-center justify-center gap-2.5 hover:bg-goldPrimary hover:text-royalBlack transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+          </svg>
+          Copy Invitation Details
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. CEREMONY DETAILS & VENUE INFO -->
+  <section id="details" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-b border-goldPrimary/15">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="text-xs uppercase tracking-[0.25em] text-goldLight font-semibold">Event Guide</span>
+        <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mt-2">Ceremony &amp; Dress Code Details</h2>
+        <p class="text-gray-400 text-sm sm:text-base max-w-xl mx-auto mt-3">
+          Everything you need to plan your attendance and celebrate in style with the Adeoye family.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+        <!-- Card 1: Date & Time -->
+        <div class="bg-obsidian border border-goldPrimary/30 rounded-3xl p-7 flex flex-col justify-between hover:border-goldLight/70 transition">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-deepNavy border border-goldPrimary/40 flex items-center justify-center text-goldLight mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-2">Date &amp; Time</h3>
+            <p class="text-goldLight font-semibold text-base mb-2">Monday, 11th January 2027</p>
+            <p class="text-gray-300 text-sm leading-relaxed">
+              Ceremony begins at <span class="text-white font-semibold">10:00 AM Prompt</span>. Guests are kindly encouraged to arrive early for seating prior to the opening procession.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/10 text-xs text-gray-400 flex items-center justify-between">
+            <span>West Africa Time (WAT)</span>
+            <span class="text-goldLight font-medium">UTC +1</span>
+          </div>
+        </div>
+
+        <!-- Card 2: Venue -->
+        <div class="bg-obsidian border border-goldPrimary/30 rounded-3xl p-7 flex flex-col justify-between hover:border-goldLight/70 transition">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-deepNavy border border-goldPrimary/40 flex items-center justify-center text-goldLight mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+              </svg>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-2">Ceremony Venue</h3>
+            <p class="text-goldLight font-semibold text-base mb-2">Anglican Grammar School Senior (School Hall)</p>
+            <p class="text-gray-300 text-sm leading-relaxed">
+              Ogun State, Nigeria. Reception and thanksgiving festivities will take place inside the main School Hall immediately following the opening formalities.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/10">
+            <a href="https://www.google.com/maps/search/?api=1&query=Anglican+Grammar+School+Ogun+State" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-goldLight hover:underline">
+              <span>Search Location on Google Maps</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 3: Dress Code -->
+        <div class="bg-obsidian border border-goldPrimary/30 rounded-3xl p-7 flex flex-col justify-between hover:border-goldLight/70 transition">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-deepNavy border border-goldPrimary/40 flex items-center justify-center text-asoYellow mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+              </svg>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-2">Dress Code Guide</h3>
+            <p class="text-goldLight font-semibold text-base mb-2">Yellow on Black and White Aso Ebi</p>
+            <p class="text-gray-300 text-sm leading-relaxed">
+              Celebrate in radiant <span class="text-asoYellow font-semibold">Yellow</span> accents paired with classic <span class="text-white font-semibold">Black and White Aso Ebi</span> attire.
+            </p>
+          </div>
+
+          <!-- Visual Swatch Palette -->
+          <div class="mt-6 pt-4 border-t border-white/10 grid grid-cols-3 gap-2">
+            <div class="flex items-center gap-2 bg-royalBlack px-2.5 py-1.5 rounded-xl border border-white/10">
+              <span class="w-4 h-4 rounded-full bg-asoYellow shrink-0"></span>
+              <span class="text-xs text-gray-200 font-medium">Yellow</span>
+            </div>
+            <div class="flex items-center gap-2 bg-royalBlack px-2.5 py-1.5 rounded-xl border border-white/10">
+              <span class="w-4 h-4 rounded-full bg-black border border-goldPrimary/60 shrink-0"></span>
+              <span class="text-xs text-gray-200 font-medium">Black</span>
+            </div>
+            <div class="flex items-center gap-2 bg-royalBlack px-2.5 py-1.5 rounded-xl border border-white/10">
+              <span class="w-4 h-4 rounded-full bg-white shrink-0"></span>
+              <span class="text-xs text-gray-200 font-medium">White</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. PROGRAM OF EVENT (ORDER OF EVENTS) -->
+  <section id="program" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-obsidian/50 border-b border-goldPrimary/15">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-10">
+        <span class="text-xs uppercase tracking-[0.25em] text-goldLight font-semibold">Order of Proceedings</span>
+        <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mt-2">Program of Event</h2>
+        <div class="inline-flex items-center gap-2 mt-3 px-4 py-1.5 rounded-full bg-deepNavy/60 border border-goldPrimary/30 text-xs text-gray-300">
+          <span>Suggested Program Schedule — Final timings may adjust slightly on the day.</span>
+        </div>
+      </div>
+
+      <!-- Interactive Filter Tabs for Program Segments -->
+      <div class="flex flex-wrap items-center justify-center gap-2 mb-8">
+        <button data-filter="all" class="program-filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold gold-gradient-bg text-royalBlack transition cursor-pointer">
+          All Sessions (9)
+        </button>
+        <button data-filter="formal" class="program-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-obsidian border border-goldPrimary/30 text-gray-300 hover:border-goldLight transition cursor-pointer">
+          Opening &amp; Tributes
+        </button>
+        <button data-filter="celebration" class="program-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-obsidian border border-goldPrimary/30 text-gray-300 hover:border-goldLight transition cursor-pointer">
+          Cake, Thanksgiving &amp; Reception
+        </button>
+      </div>
+
+      <!-- Timeline List -->
+      <div id="program-timeline" class="relative border-l-2 border-goldPrimary/40 ml-3 sm:ml-6 space-y-6">
+        <!-- Item 1 -->
+        <div class="program-item relative pl-7 sm:pl-10" data-category="formal">
+          <span class="absolute -left-[9px] top-5 w-4 h-4 rounded-full bg-goldPrimary ring-4 ring-royalBlack"></span>
+          <div class="bg-royalBlack border border-goldPrimary/25 rounded-2xl p-5 hover:border-goldPrimary/60 transition">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1.5">
+              <span class="text-xs font-bold uppercase tracking-wider text-goldLight">10:00 AM</span>
+              <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-deepNavy/70 text-gray-300 w-fit">Welcome</span>
+            </div>
+            <h3 class="font-display text-lg font-bold text-white">Arrival &amp; Seating of Guests</h3>
+            <p class="text-sm text-gray-400 mt-1">Reception of invited guests, TESCOM dignitaries, colleagues, old students, and family members at the School Hall.</p>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="program-item relative pl-7 sm:pl-10" data-category="formal">
+          <span class="absolute -left-[9px] top-5 w-4 h-4 rounded-full bg-goldPrimary ring-4 ring-royalBlack"></span>
+          <div class="bg-royalBlack border border-goldPrimary/25 rounded-2xl p-5 hover:border-goldPrimary/60 transition">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1.5">
+              <span class="text-xs font-bold uppercase tracking-wider text-goldLight">10:30 AM</span>
+              <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-deepNavy/70 text-gray-300 w-fit">Opening</span>
+            </div>
+            <h3 class="font-display text-lg font-bold text-white">Opening Prayer &amp; National / Ogun State Anthems</h3>
+            <p class="text-sm text-gray-400 mt-1">Invocation, praise, and rendition of the National Anthem and the Ogun State Anthem.</p>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="program-item relative pl-7 sm:pl-10" data-category="formal">
+          <span class="absolute -left-[9px] top-5 w-4 h-4 rounded-full bg-goldPrimary ring-4 ring-royalBlack"></span>
+          <div class="bg-royalBlack border border-goldPrimary/25 rounded-2xl p-5 hover:border-goldPrimary/60 transition">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1.5">
+              <span class="text-xs font-bold uppercase tracking-wider text-goldLight">10:45 AM</span>
+              <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-deepNavy/70 text-gray-300 w-fit">Protocol</span>
+            </div>
+            <h3 class="font-display text-lg font-bold text-white">Welcome Address &amp; Introduction of Dignitaries</h3>
+            <p class="text-sm text-gray-400 mt-1">Formal welcome by the Planning Committee and recognition of special guests and educational leaders.</p>
+          </div>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="program-item relative pl-7 sm:pl-10" data-category="formal">
+          <span class="absolute -left-[9px] top-5 w-4 h-4 rounded-full bg-goldPrimary ring-4 ring-royalBlack"></span>
+          <div class="bg-royalBlack border border-goldPrimary/25 rounded-2xl p-5 hover:border-goldPrimary/60 transition">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1.5">
+              <span class="text-xs font-bold uppercase tracking-wider text-goldLight">11:00 AM</span>
+              <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-deepNavy/70 text-gray-300 w-fit">Legacy</span>
+            </div>
+            <h3 class="font-display text-lg font-bold text-white">Citation &amp; Biography of Mr Adeeko Adeoye</h3>
+            <p class="text-sm text-gray-400 mt-1">Chronicling 60 years of life and a distinguished teaching and administrative career in Ogun State TESCOM.</p>
+          </div>
+        </div>
+
+        <!-- Item 5 -->
+        <div class="program-item relative pl-7 sm:pl-10" data-category="formal">
+          <span class="absolute -left-[9px] top-5 w-4 h-4 rounded-full bg-goldPrimary ring-4 ring-royalBlack"></span>
+          <div class="bg-royalBlack border border-goldPrimary/25 rounded-2xl p-5 hover:border-goldPrimary/60 transition">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1.5">
+              <span class="text-xs font-bold uppercase tracking-wider text-goldLight">11:20 AM</span>
+              <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-deepNavy/70 text-gray-300 w-fit">Goodwill</span>
+            </div>
+            <h3 class="font-display text-lg font-bold text-white">Tributes from TESCOM, Colleagues, Family &amp; Students</h3>
+            <p class="text-sm text-gray-400 mt-1">Heartfelt reflections celebrating his mentorship, integrity, and lasting impact on generations of learners.</p>
+          </div>
+        </div>
+
+        <!-- Item 6 -->
+        <div class="program-item relative pl-7 sm:pl-10" data-category="celebration">
+          <span class="absolute -left-[9px] top-5 w-4 h-4 rounded-full bg-asoYellow ring-4 ring-royalBlack"></span>
+          <div class="bg-royalBlack border border-goldPrimary/35 rounded-2xl p-5 hover:border-goldLight transition">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1.5">
+              <span class="text-xs font-bold uppercase tracking-wider text-asoYellow">12:00 PM</span>
+              <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-goldPrimary/20 text-goldLight w-fit">Highlight</span>
+            </div>
+            <h3 class="font-display text-lg font-bold text-white">Cutting of the 60th Birthday &amp; Retirement Cake</h3>
+            <p class="text-sm text-gray-400 mt-1">Ceremonial cake cutting alongside family, friends, and colleagues, followed by official photographs.</p>
+          </div>
+        </div>
+
+        <!-- Item 7 -->
+        <div class="program-item relative pl-7 sm:pl-10" data-category="celebration">
+          <span class="absolute -left-[9px] top-5 w-4 h-4 rounded-full bg-goldPrimary ring-4 ring-royalBlack"></span>
+          <div class="bg-royalBlack border border-goldPrimary/25 rounded-2xl p-5 hover:border-goldPrimary/60 transition">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1.5">
+              <span class="text-xs font-bold uppercase tracking-wider text-goldLight">12:20 PM</span>
+              <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-deepNavy/70 text-gray-300 w-fit">Blessings</span>
+            </div>
+            <h3 class="font-display text-lg font-bold text-white">Special Thanksgiving &amp; Prayer for the Celebrant</h3>
+            <p class="text-sm text-gray-400 mt-1">Thanksgiving offering and prophetic prayers for sound health, peace, and fulfillment in retirement.</p>
+          </div>
+        </div>
+
+        <!-- Item 8 -->
+        <div class="program-item relative pl-7 sm:pl-10" data-category="celebration">
+          <span class="absolute -left-[9px] top-5 w-4 h-4 rounded-full bg-goldPrimary ring-4 ring-royalBlack"></span>
+          <div class="bg-royalBlack border border-goldPrimary/25 rounded-2xl p-5 hover:border-goldPrimary/60 transition">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1.5">
+              <span class="text-xs font-bold uppercase tracking-wider text-goldLight">12:40 PM</span>
+              <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-deepNavy/70 text-gray-300 w-fit">Reception</span>
+            </div>
+            <h3 class="font-display text-lg font-bold text-white">Refreshments, Music &amp; Dance</h3>
+            <p class="text-sm text-gray-400 mt-1">Banquet service, live music, and celebratory dance with Mr Adeeko Adeoye.</p>
+          </div>
+        </div>
+
+        <!-- Item 9 -->
+        <div class="program-item relative pl-7 sm:pl-10" data-category="celebration">
+          <span class="absolute -left-[9px] top-5 w-4 h-4 rounded-full bg-goldPrimary ring-4 ring-royalBlack"></span>
+          <div class="bg-royalBlack border border-goldPrimary/25 rounded-2xl p-5 hover:border-goldPrimary/60 transition">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1.5">
+              <span class="text-xs font-bold uppercase tracking-wider text-goldLight">02:30 PM</span>
+              <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-deepNavy/70 text-gray-300 w-fit">Closing</span>
+            </div>
+            <h3 class="font-display text-lg font-bold text-white">Vote of Thanks &amp; Closing Prayer</h3>
+            <p class="text-sm text-gray-400 mt-1">Appreciation remarks by the Celebrant &amp; Family, followed by closing benediction and departure.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. GUEST WISHES / GOODWILL MESSAGES WALL -->
+  <section id="wishes" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="text-xs uppercase tracking-[0.25em] text-goldLight font-semibold">Tributes &amp; Prayers</span>
+        <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mt-2">Goodwill &amp; Congratulatory Wall</h2>
+        <p class="text-gray-400 text-sm sm:text-base max-w-xl mx-auto mt-3">
+          Leave a birthday blessing, retirement tribute, or prayer for <span class="text-white font-medium">Mr Adeeko Adeoye</span>.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Form Column -->
+        <div class="lg:col-span-5 bg-obsidian border border-goldPrimary/35 rounded-3xl p-6 sm:p-8 gold-border-glow">
+          <h3 class="font-display text-xl font-bold text-goldLight mb-1">Write a Goodwill Message</h3>
+          <p class="text-xs text-gray-400 mb-6">Your tribute will appear immediately on the celebration wall.</p>
+
+          <form id="wish-form" class="space-y-4">
+            <div>
+              <label for="guest-name" class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-1.5">
+                Your Full Name *
+              </label>
+              <input type="text" id="guest-name" required maxlength="60" placeholder="e.g., Mrs. Funmilayo Ogunleye" class="w-full px-4 py-3 rounded-xl bg-royalBlack border border-goldPrimary/30 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-goldLight transition" />
+            </div>
+
+            <div>
+              <label for="guest-relation" class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-1.5">
+                Relationship / Affiliation
+              </label>
+              <select id="guest-relation" class="w-full px-4 py-3 rounded-xl bg-royalBlack border border-goldPrimary/30 text-white text-sm focus:outline-none focus:border-goldLight transition">
+                <option value="TESCOM Colleague">TESCOM Colleague</option>
+                <option value="Anglican Grammar School">Anglican Grammar School Family</option>
+                <option value="Former Student">Former Student / Mentee</option>
+                <option value="Family & Relative">Family &amp; Relative</option>
+                <option value="Friend & Well-Wisher">Friend &amp; Well-Wisher</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="guest-message" class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-1.5">
+                Your Prayer or Congratulatory Note *
+              </label>
+              <textarea id="guest-message" required rows="4" maxlength="320" placeholder="Write your wishes for his 60th birthday and happy retirement..." class="w-full px-4 py-3 rounded-xl bg-royalBlack border border-goldPrimary/30 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-goldLight transition resize-none"></textarea>
+              <div class="flex justify-end mt-1">
+                <span id="char-count" class="text-[11px] text-gray-500">0 / 320</span>
+              </div>
+            </div>
+
+            <button type="submit" class="w-full py-3.5 rounded-full gold-gradient-bg text-royalBlack font-bold text-sm tracking-wide shadow-lg hover:brightness-110 transition cursor-pointer">
+              Post Goodwill Message
+            </button>
+          </form>
+        </div>
+
+        <!-- Messages Display Column -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="flex items-center justify-between px-1">
+            <span class="text-xs uppercase tracking-widest text-gray-400 font-semibold">
+              Celebration Tributes (<span id="wishes-count" class="text-goldLight">0</span>)
+            </span>
+            <button id="reset-wishes-btn" class="text-xs text-gray-500 hover:text-goldLight transition cursor-pointer">
+              Restore Default Tributes
+            </button>
+          </div>
+
+          <div id="wishes-list" class="space-y-4 max-h-[600px] overflow-y-auto pr-1">
+            <!-- Dynamically populated by JavaScript -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-obsidian border-t border-goldPrimary/25 py-12 px-4 sm:px-6 lg:px-8 text-center">
+    <div class="max-w-4xl mx-auto">
+      <div class="ornament-divider mb-4">
+        <span class="font-display text-lg font-bold gold-foil-text tracking-widest">MR ADEEKO ADEOYE @ 60</span>
+      </div>
+      <p class="text-sm text-gray-300">
+        60th Birthday &amp; Statutory Retirement from the Ogun State Teaching Service Commission (TESCOM)
+      </p>
+      <p class="text-xs text-gray-400 mt-2">
+        Monday, January 11, 2027 • 10:00 AM Prompt • Anglican Grammar School Senior (School Hall)
+      </p>
+      <div class="mt-6 flex items-center justify-center gap-2 text-xs text-goldLight">
+        <span>Dress Code: Yellow on Black and White Aso Ebi</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // ---------------------------------------------------------
+      // 1. TOAST NOTIFICATION HELPER (NO ALERT())
+      // ---------------------------------------------------------
+      const toastEl = document.getElementById('toast-notification');
+      const toastMsgEl = document.getElementById('toast-message');
+      let toastTimer = null;
+
+      function showToast(message) {
+        toastMsgEl.textContent = message;
+        toastEl.classList.remove('translate-y-24', 'opacity-0');
+        toastEl.classList.add('translate-y-0', 'opacity-100');
+
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.add('translate-y-24', 'opacity-0');
+          toastEl.classList.remove('translate-y-0', 'opacity-100');
+        }, 3500);
+      }
+
+      // ---------------------------------------------------------
+      // 2. MOBILE NAVIGATION TOGGLE
+      // ---------------------------------------------------------
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+
+      mobileLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+        });
+      });
+
+      // ---------------------------------------------------------
+      // 3. LIVE COUNTDOWN TIMER (JAN 11, 2027 10:00 AM WAT / UTC+1)
+      // ---------------------------------------------------------
+      // 10:00 AM WAT (UTC+1) = 09:00:00 UTC
+      const targetDate = new Date('2027-01-11T10:00:00+01:00').getTime();
+
+      const daysEl = document.getElementById('cd-days');
+      const hoursEl = document.getElementById('cd-hours');
+      const minutesEl = document.getElementById('cd-minutes');
+      const secondsEl = document.getElementById('cd-seconds');
+      const statusEl = document.getElementById('countdown-status');
+
+      function updateCountdown() {
+        const now = Date.now();
+        const distance = targetDate - now;
+
+        if (distance <= 0) {
+          daysEl.textContent = '00';
+          hoursEl.textContent = '00';
+          minutesEl.textContent = '00';
+          secondsEl.textContent = '00';
+          statusEl.innerHTML = '<span class="text-asoYellow font-bold">Today is the Celebration!</span> Welcome to Anglican Grammar School Senior (School Hall).';
+          return;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        daysEl.textContent = String(days).padStart(2, '0');
+        hoursEl.textContent = String(hours).padStart(2, '0');
+        minutesEl.textContent = String(minutes).padStart(2, '0');
+        secondsEl.textContent = String(seconds).padStart(2, '0');
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // ---------------------------------------------------------
+      // 4. ADD TO CALENDAR (.ICS DOWNLOAD) & COPY INVITATION
+      // ---------------------------------------------------------
+      const downloadIcsBtn = document.getElementById('download-ics-btn');
+      downloadIcsBtn.addEventListener('click', () => {
+        try {
+          const icsContent = [
+            'BEGIN:VCALENDAR',
+            'VERSION:2.0',
+            'PRODID:-//Adeeko Adeoye 60th Celebration//EN',
+            'CALSCALE:GREGORIAN',
+            'BEGIN:VEVENT',
+            'DTSTART:20270111T090000Z',
+            'DTEND:20270111T140000Z',
+            'SUMMARY:60th Birthday & Statutory Retirement of Mr Adeeko Adeoye',
+            'DESCRIPTION:You are cordially invited to the 60th Birthday and Statutory Retirement from the Ogun State Teaching Service Commission (TESCOM) of MR ADEEKO ADEOYE. Dress Code: Yellow on Black and White Aso Ebi.',
+            'LOCATION:Anglican Grammar School Senior (School Hall)',
+            'STATUS:CONFIRMED',
+            'END:VEVENT',
+            'END:VCALENDAR'
+          ].join('\r\n');
+
+          const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'Mr-Adeeko-Adeoye-60th-Birthday-Retirement.ics';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('Calendar invite (.ics) downloaded!');
+        } catch (err) {
+          showToast('Unable to generate calendar file on this browser.');
+        }
+      });
+
+      const copyInviteBtn = document.getElementById('copy-invite-btn');
+      copyInviteBtn.addEventListener('click', () => {
+        const inviteText = `INVITATION: 60TH BIRTHDAY & STATUTORY RETIREMENT\n\nYou are cordially invited to the 60th Birthday and Statutory Retirement from the Ogun State Teaching Service Commission (TESCOM) of MR ADEEKO ADEOYE.\n\nDate: Monday, 11th January 2027\nTime: 10:00 AM Prompt\nVenue: Anglican Grammar School Senior (School Hall)\nDress Code: Yellow on Black and White Aso Ebi\n\nWith hearts full of gratitude to God for a fulfilled career and a blessed 60th year, we joyfully welcome you to share in our thanksgiving and celebration.`;
+
+        try {
+          const tempTextArea = document.createElement('textarea');
+          tempTextArea.value = inviteText;
+          tempTextArea.style.position = 'fixed';
+          tempTextArea.style.left = '-9999px';
+          document.body.appendChild(tempTextArea);
+          tempTextArea.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempTextArea);
+          showToast('Invitation details copied to clipboard!');
+        } catch (err) {
+          showToast('Could not copy automatically. Please copy from the card.');
+        }
+      });
+
+      // ---------------------------------------------------------
+      // 5. PROGRAM OF EVENT FILTERING
+      // ---------------------------------------------------------
+      const filterBtns = document.querySelectorAll('.program-filter-btn');
+      const programItems = document.querySelectorAll('.program-item');
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-filter');
+
+          filterBtns.forEach((b) => {
+            b.classList.remove('gold-gradient-bg', 'text-royalBlack');
+            b.classList.add('bg-obsidian', 'border', 'border-goldPrimary/30', 'text-gray-300');
+          });
+
+          btn.classList.remove('bg-obsidian', 'border', 'border-goldPrimary/30', 'text-gray-300');
+          btn.classList.add('gold-gradient-bg', 'text-royalBlack');
+
+          programItems.forEach((item) => {
+            const category = item.getAttribute('data-category');
+            if (filter === 'all' || category === filter) {
+              item.classList.remove('hidden');
+            } else {
+              item.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // ---------------------------------------------------------
+      // 6. INTERACTIVE GOODWILL / GUEST WISHES WALL (LOCALSTORAGE)
+      // ---------------------------------------------------------
+      const STORAGE_KEY = 'adeeko_adeoye_60th_wishes_v1';
+
+      const defaultWishes = [
+        {
+          id: 1,
+          name: 'Ogun State TESCOM Colleagues',
+          relation: 'TESCOM Colleague',
+          message: 'Congratulations on an exemplary and unblemished career in the Ogun State Teaching Service Commission. May your retirement usher in decades of sound health, peace, and abundant joy at 60!',
+          date: 'Featured Tribute'
+        },
+        {
+          id: 2,
+          name: 'Staff & Management, Anglican Grammar School',
+          relation: 'Anglican Grammar School Family',
+          message: 'Your wisdom, calm leadership, and dedication to academic excellence have left an indelible mark on both staff and students. Happy 60th Birthday and a restful statutory retirement, Sir!',
+          date: 'Featured Tribute'
+        },
+        {
+          id: 3,
+          name: 'Old Students Association Representative',
+          relation: 'Former Student / Mentee',
+          message: 'Thank you for molding our character and inspiring us to aim higher. May God grant you many more fruitful years in good health and strength.',
+          date: 'Featured Tribute'
+        }
+      ];
+
+      function loadWishes() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          }
+        } catch (e) {
+          // Fallback to defaults if storage is restricted
+        }
+        return [...defaultWishes];
+      }
+
+      function saveWishes(wishes) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(wishes));
+        } catch (e) {
+          // Ignore storage quota or iframe restrictions gracefully
+        }
+      }
+
+      let wishesListData = loadWishes();
+      const wishesContainer = document.getElementById('wishes-list');
+      const wishesCountEl = document.getElementById('wishes-count');
+      const wishForm = document.getElementById('wish-form');
+      const guestNameInput = document.getElementById('guest-name');
+      const guestRelationInput = document.getElementById('guest-relation');
+      const guestMessageInput = document.getElementById('guest-message');
+      const charCountEl = document.getElementById('char-count');
+      const resetWishesBtn = document.getElementById('reset-wishes-btn');
+
+      function escapeHTML(str) {
+        const div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+      }
+
+      function renderWishes() {
+        wishesCountEl.textContent = wishesListData.length;
+        wishesContainer.innerHTML = wishesListData
+          .map(
+            (wish) => `
+            <article class="bg-obsidian border border-goldPrimary/25 rounded-2xl p-5 sm:p-6 hover:border-goldPrimary/50 transition">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                <div>
+                  <h4 class="font-display text-base font-bold text-white">${escapeHTML(wish.name)}</h4>
+                  <span class="text-xs text-goldLight font-medium">${escapeHTML(wish.relation)}</span>
+                </div>
+                <span class="text-[11px] px-3 py-1 rounded-full bg-royalBlack border border-white/10 text-gray-400">
+                  ${escapeHTML(wish.date)}
+                </span>
+              </div>
+              <p class="text-sm text-gray-200 leading-relaxed">
+                “${escapeHTML(wish.message)}”
+              </p>
+            </article>
+          `
+          )
+          .join('');
+      }
+
+      guestMessageInput.addEventListener('input', () => {
+        charCountEl.textContent = `${guestMessageInput.value.length} / 320`;
+      });
+
+      wishForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = guestNameInput.value.trim();
+        const relation = guestRelationInput.value;
+        const message = guestMessageInput.value.trim();
+
+        if (!name || !message) {
+          showToast('Please enter both your name and your goodwill message.');
+          return;
+        }
+
+        const newWish = {
+          id: Date.now(),
+          name,
+          relation,
+          message,
+          date: 'Just now'
+        };
+
+        wishesListData.unshift(newWish);
+        saveWishes(wishesListData);
+        renderWishes();
+
+        wishForm.reset();
+        charCountEl.textContent = '0 / 320';
+        showToast('Thank you! Your goodwill message has been posted.');
+      });
+
+      resetWishesBtn.addEventListener('click', () => {
+        wishesListData = [...defaultWishes];
+        saveWishes(wishesListData);
+        renderWishes();
+        showToast('Default tributes restored.');
+      });
+
+      renderWishes();
+    });
+  </script>
+</body>
+</html>
