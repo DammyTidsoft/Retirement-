@@ -765,47 +765,37 @@
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       // ---------------------------------------------------------
-      // 1. TOAST NOTIFICATION HELPER (NO ALERT())
+      // 0. HELPER UTILITIES (Toast & HTML Escaping)
       // ---------------------------------------------------------
       const toastEl = document.getElementById('toast-notification');
       const toastMsgEl = document.getElementById('toast-message');
       let toastTimer = null;
 
       function showToast(message) {
+        if (!toastEl || !toastMsgEl) return;
         toastMsgEl.textContent = message;
         toastEl.classList.remove('translate-y-24', 'opacity-0');
         toastEl.classList.add('translate-y-0', 'opacity-100');
-
-        if (toastTimer) clearTimeout(toastTimer);
+        clearTimeout(toastTimer);
         toastTimer = setTimeout(() => {
-          toastEl.classList.add('translate-y-24', 'opacity-0');
           toastEl.classList.remove('translate-y-0', 'opacity-100');
-        }, 3500);
+          toastEl.classList.add('translate-y-24', 'opacity-0');
+        }, 3200);
+      }
+
+      function escapeHTML(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
       }
 
       // ---------------------------------------------------------
-      // 2. MOBILE NAVIGATION TOGGLE
+      // 1. LIVE COUNTDOWN TIMER (Target: Jan 11, 2027, 10:00 AM WAT)
       // ---------------------------------------------------------
-      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-      const mobileMenu = document.getElementById('mobile-menu');
-      const mobileLinks = document.querySelectorAll('.mobile-nav-link');
-
-      mobileMenuBtn.addEventListener('click', () => {
-        mobileMenu.classList.toggle('hidden');
-      });
-
-      mobileLinks.forEach((link) => {
-        link.addEventListener('click', () => {
-          mobileMenu.classList.add('hidden');
-        });
-      });
-
-      // ---------------------------------------------------------
-      // 3. LIVE COUNTDOWN TIMER (JAN 11, 2027 10:00 AM WAT / UTC+1)
-      // ---------------------------------------------------------
-      // 10:00 AM WAT (UTC+1) = 09:00:00 UTC
       const targetDate = new Date('2027-01-11T10:00:00+01:00').getTime();
-
       const daysEl = document.getElementById('cd-days');
       const hoursEl = document.getElementById('cd-hours');
       const minutesEl = document.getElementById('cd-minutes');
@@ -813,23 +803,25 @@
       const statusEl = document.getElementById('countdown-status');
 
       function updateCountdown() {
-        if (!daysEl || !hoursEl || !minutesEl || !secondsEl || !statusEl) return;
+        if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
         const now = Date.now();
-        const distance = targetDate - now;
+        const diff = targetDate - now;
 
-        if (distance <= 0) {
+        if (diff <= 0) {
           daysEl.textContent = '00';
           hoursEl.textContent = '00';
           minutesEl.textContent = '00';
           secondsEl.textContent = '00';
-          statusEl.innerHTML = '<span class="text-asoYellow font-bold">Today is the Celebration!</span> Welcome to Anglican Grammar School Senior (School Hall).';
+          if (statusEl) {
+            statusEl.innerHTML = '🎉 <span class="text-goldLight font-semibold">Today is the Celebration!</span> Happy 60th Birthday &amp; Retirement, Mr Adeeko Adeoye!';
+          }
           return;
         }
 
-        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
 
         daysEl.textContent = String(days).padStart(2, '0');
         hoursEl.textContent = String(hours).padStart(2, '0');
@@ -841,225 +833,48 @@
       setInterval(updateCountdown, 1000);
 
       // ---------------------------------------------------------
-      // 4. ADD TO CALENDAR (.ICS DOWNLOAD) & COPY INVITATION
+      // 2. MOBILE NAVIGATION TOGGLE
       // ---------------------------------------------------------
-      const downloadIcsBtn = document.getElementById('download-ics-btn');
-      downloadIcsBtn.addEventListener('click', () => {
-        try {
-          const icsContent = [
-            'BEGIN:VCALENDAR',
-            'VERSION:2.0',
-            'PRODID:-//Adeeko Adeoye 60th Celebration//EN',
-            'CALSCALE:GREGORIAN',
-            'BEGIN:VEVENT',
-            'DTSTART:20270111T090000Z',
-            'DTEND:20270111T140000Z',
-            'SUMMARY:60th Birthday & Statutory Retirement of Mr Adeeko Adeoye',
-            'DESCRIPTION:You are cordially invited to the 60th Birthday and Statutory Retirement from the Ogun State Teaching Service Commission (TESCOM) of MR ADEEKO ADEOYE. Dress Code: Yellow on Black and White Aso Ebi.',
-            'LOCATION:Anglican Grammar School Senior (School Hall)',
-            'STATUS:CONFIRMED',
-            'END:VEVENT',
-            'END:VCALENDAR'
-          ].join('\r\n');
-
-          const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = 'Mr-Adeeko-Adeoye-60th-Birthday-Retirement.ics';
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          URL.revokeObjectURL(url);
-          showToast('Calendar invite (.ics) downloaded!');
-        } catch (err) {
-          showToast('Unable to generate calendar file on this browser.');
-        }
-      });
-
-      const copyInviteBtn = document.getElementById('copy-invite-btn');
-      copyInviteBtn.addEventListener('click', () => {
-        const inviteText = `INVITATION: 60TH BIRTHDAY & STATUTORY RETIREMENT\n\nYou are cordially invited to the 60th Birthday and Statutory Retirement from the Ogun State Teaching Service Commission (TESCOM) of MR ADEEKO ADEOYE.\n\nDate: Monday, 11th January 2027\nTime: 10:00 AM Prompt\nVenue: Anglican Grammar School Senior (School Hall)\nDress Code: Yellow on Black and White Aso Ebi\n\nWith hearts full of gratitude to God for a fulfilled career and a blessed 60th year, we joyfully welcome you to share in our thanksgiving and celebration.`;
-
-        try {
-          const tempTextArea = document.createElement('textarea');
-          tempTextArea.value = inviteText;
-          tempTextArea.style.position = 'fixed';
-          tempTextArea.style.left = '-9999px';
-          document.body.appendChild(tempTextArea);
-          tempTextArea.select();
-          document.execCommand('copy');
-          document.body.removeChild(tempTextArea);
-          showToast('Invitation details copied to clipboard!');
-        } catch (err) {
-          showToast('Could not copy automatically. Please copy from the card.');
-        }
-      });
-
-      // ---------------------------------------------------------
-      // 5. PROGRAM OF EVENT FILTERING
-      // ---------------------------------------------------------
-      const filterBtns = document.querySelectorAll('.program-filter-btn');
-      const programItems = document.querySelectorAll('.program-item');
-
-      filterBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const filter = btn.getAttribute('data-filter');
-
-          filterBtns.forEach((b) => {
-            b.classList.remove('gold-gradient-bg', 'text-royalBlack');
-            b.classList.add('bg-obsidian', 'border', 'border-goldPrimary/30', 'text-gray-300');
-          });
-
-          btn.classList.remove('bg-obsidian', 'border', 'border-goldPrimary/30', 'text-gray-300');
-          btn.classList.add('gold-gradient-bg', 'text-royalBlack');
-
-          programItems.forEach((item) => {
-            const category = item.getAttribute('data-category');
-            if (filter === 'all' || category === filter) {
-              item.classList.remove('hidden');
-            } else {
-              item.classList.add('hidden');
-            }
-          });
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+          mobileMenu.classList.toggle('hidden');
         });
-      });
+        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+      }
 
       // ---------------------------------------------------------
-      // 6. INTERACTIVE GOODWILL / GUEST WISHES WALL (LOCALSTORAGE)
+      // 7. PHOTO GALLERY, PERMANENT STORAGE & LIGHTBOX
       // ---------------------------------------------------------
-      const STORAGE_KEY = 'adeeko_adeoye_60th_wishes_v1';
+      const GALLERY_STORAGE_KEY = 'adeeko_adeoye_60th_gallery_v1';
 
-      const defaultWishes = [
-        {
-          id: 1,
-          name: 'Ogun State TESCOM Colleagues',
-          relation: 'TESCOM Colleague',
-          message: 'Congratulations on an exemplary and unblemished career in the Ogun State Teaching Service Commission. May your retirement usher in decades of sound health, peace, and abundant joy at 60!',
-          date: 'Featured Tribute'
-        },
-        {
-          id: 2,
-          name: 'Staff & Management, Anglican Grammar School',
-          relation: 'Anglican Grammar School Family',
-          message: 'Your wisdom, calm leadership, and dedication to academic excellence have left an indelible mark on both staff and students. Happy 60th Birthday and a restful statutory retirement, Sir!',
-          date: 'Featured Tribute'
-        },
-        {
-          id: 3,
-          name: 'Old Students Association Representative',
-          relation: 'Former Student / Mentee',
-          message: 'Thank you for molding our character and inspiring us to aim higher. May God grant you many more fruitful years in good health and strength.',
-          date: 'Featured Tribute'
-        }
-      ];
-
-      function loadWishes() {
+      function loadGalleryPhotos() {
         try {
-          const saved = localStorage.getItem(STORAGE_KEY);
+          const saved = localStorage.getItem(GALLERY_STORAGE_KEY);
           if (saved) {
             const parsed = JSON.parse(saved);
-            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+            if (Array.isArray(parsed)) return parsed;
           }
         } catch (e) {
-          // Fallback to defaults if storage is restricted
+          // Ignore storage read errors
         }
-        return [...defaultWishes];
+        return [];
       }
 
-      function saveWishes(wishes) {
+      function saveGalleryPhotos() {
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(wishes));
+          localStorage.setItem(GALLERY_STORAGE_KEY, JSON.stringify(galleryPhotos));
+          return true;
         } catch (e) {
-          // Ignore storage quota or iframe restrictions gracefully
+          showToast('Storage is full — please upload smaller or fewer photos.');
+          return false;
         }
       }
 
-      let wishesListData = loadWishes();
-      const wishesContainer = document.getElementById('wishes-list');
-      const wishesCountEl = document.getElementById('wishes-count');
-      const wishForm = document.getElementById('wish-form');
-      const guestNameInput = document.getElementById('guest-name');
-      const guestRelationInput = document.getElementById('guest-relation');
-      const guestMessageInput = document.getElementById('guest-message');
-      const charCountEl = document.getElementById('char-count');
-      const resetWishesBtn = document.getElementById('reset-wishes-btn');
-
-      function escapeHTML(str) {
-        const div = document.createElement('div');
-        div.textContent = str;
-        return div.innerHTML;
-      }
-
-      function renderWishes() {
-        wishesCountEl.textContent = wishesListData.length;
-        wishesContainer.innerHTML = wishesListData
-          .map(
-            (wish) => `
-            <article class="bg-obsidian border border-goldPrimary/25 rounded-2xl p-5 sm:p-6 hover:border-goldPrimary/50 transition">
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                <div>
-                  <h4 class="font-display text-base font-bold text-white">${escapeHTML(wish.name)}</h4>
-                  <span class="text-xs text-goldLight font-medium">${escapeHTML(wish.relation)}</span>
-                </div>
-                <span class="text-[11px] px-3 py-1 rounded-full bg-royalBlack border border-white/10 text-gray-400">
-                  ${escapeHTML(wish.date)}
-                </span>
-              </div>
-              <p class="text-sm text-gray-200 leading-relaxed">
-                “${escapeHTML(wish.message)}”
-              </p>
-            </article>
-          `
-          )
-          .join('');
-      }
-
-      guestMessageInput.addEventListener('input', () => {
-        charCountEl.textContent = `${guestMessageInput.value.length} / 320`;
-      });
-
-      wishForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const name = guestNameInput.value.trim();
-        const relation = guestRelationInput.value;
-        const message = guestMessageInput.value.trim();
-
-        if (!name || !message) {
-          showToast('Please enter both your name and your goodwill message.');
-          return;
-        }
-
-        const newWish = {
-          id: Date.now(),
-          name,
-          relation,
-          message,
-          date: 'Just now'
-        };
-
-        wishesListData.unshift(newWish);
-        saveWishes(wishesListData);
-        renderWishes();
-
-        wishForm.reset();
-        charCountEl.textContent = '0 / 320';
-        showToast('Thank you! Your goodwill message has been posted.');
-      });
-
-      resetWishesBtn.addEventListener('click', () => {
-        wishesListData = [...defaultWishes];
-        saveWishes(wishesListData);
-        renderWishes();
-        showToast('Default tributes restored.');
-      });
-
-      renderWishes();
-
-      // ---------------------------------------------------------
-      // 7. PHOTO GALLERY, LOCAL UPLOAD PREVIEW & LIGHTBOX
-      // ---------------------------------------------------------
-      const galleryPhotos = [];
+      const galleryPhotos = loadGalleryPhotos();
 
       const galleryGrid = document.getElementById('gallery-grid');
       const uploadBtn = document.getElementById('gallery-upload-btn');
@@ -1103,6 +918,16 @@
                 <h4 class="font-display text-sm sm:text-base font-bold text-white truncate">${escapeHTML(photo.caption)}</h4>
                 <p class="text-xs text-gray-400 mt-0.5 truncate">${escapeHTML(photo.subcaption)}</p>
               </figcaption>
+              <button
+                type="button"
+                aria-label="Remove photo"
+                data-remove-index="${idx}"
+                class="gallery-remove-btn absolute top-3 left-3 w-8 h-8 rounded-full bg-royalBlack/80 border border-red-400/50 text-red-300 hover:bg-red-600 hover:text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition cursor-pointer z-10"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
               <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-royalBlack/75 border border-goldPrimary/40 text-goldLight flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7" />
@@ -1112,6 +937,18 @@
           `
           )
           .join('');
+
+        // Bind remove listeners without opening lightbox
+        document.querySelectorAll('.gallery-remove-btn').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const removeIdx = parseInt(btn.getAttribute('data-remove-index'), 10);
+            galleryPhotos.splice(removeIdx, 1);
+            saveGalleryPhotos();
+            renderGallery();
+            showToast('Photo removed from gallery.');
+          });
+        });
 
         // Bind click listeners for lightbox on all gallery items (including hero/invitation cards)
         document.querySelectorAll('.gallery-item').forEach((el) => {
@@ -1193,12 +1030,13 @@
               src: event.target.result,
               fallback: event.target.result,
               caption: cleanName || 'Celebration Moment',
-              subcaption: 'Uploaded Preview Photo'
+              subcaption: 'Saved Gallery Photo'
             });
             loadedCount++;
             if (loadedCount === files.length) {
+              saveGalleryPhotos();
               renderGallery();
-              showToast(`${loadedCount} photo${loadedCount > 1 ? 's' : ''} added to the gallery!`);
+              showToast(`${loadedCount} photo${loadedCount > 1 ? 's' : ''} saved permanently to the gallery!`);
             }
           };
           reader.readAsDataURL(file);
