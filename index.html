@@ -123,7 +123,8 @@
       <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-gray-300">
         <a href="#countdown" class="hover:text-goldLight transition">Countdown</a>
         <a href="#invitation" class="hover:text-goldLight transition">Invitation</a>
-        <a href="#details" class="hover:text-goldLight transition">Ceremony &amp; Dress Code</a>
+        <a href="#details" class="hover:text-goldLight transition">Ceremony</a>
+        <a href="#gallery" class="hover:text-goldLight transition">Gallery</a>
         <a href="#program" class="hover:text-goldLight transition">Program</a>
         <a href="#wishes" class="px-4 py-2 rounded-full border border-goldPrimary/50 text-goldLight hover:bg-goldPrimary hover:text-royalBlack transition font-semibold">
           Send Wishes
@@ -143,6 +144,7 @@
       <a href="#countdown" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-gray-200 hover:bg-white/5 hover:text-goldLight">Countdown</a>
       <a href="#invitation" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-gray-200 hover:bg-white/5 hover:text-goldLight">Digital Invitation</a>
       <a href="#details" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-gray-200 hover:bg-white/5 hover:text-goldLight">Ceremony &amp; Dress Code</a>
+      <a href="#gallery" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-gray-200 hover:bg-white/5 hover:text-goldLight">Photo Gallery</a>
       <a href="#program" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-gray-200 hover:bg-white/5 hover:text-goldLight">Program of Event</a>
       <a href="#wishes" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-goldLight font-semibold bg-goldPrimary/10 border border-goldPrimary/30">Goodwill Wall &amp; Wishes</a>
     </div>
@@ -460,6 +462,103 @@
       </div>
     </div>
   </section>
+
+  <!-- 3.5. PHOTO GALLERY — A LIFE OF IMPACT -->
+  <section id="gallery" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-b border-goldPrimary/15 bg-royalBlack">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div class="text-center md:text-left">
+          <span class="text-xs uppercase tracking-[0.25em] text-goldLight font-semibold">Memories &amp; Milestones</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mt-2">Photo Gallery — A Life of Impact</h2>
+          <p class="text-gray-400 text-sm sm:text-base max-w-xl mt-3">
+            Celebrating 60 years of grace, family joy, and meritorious service at the Ogun State Teaching Service Commission (TESCOM). Click any photo to view full-screen.
+          </p>
+        </div>
+
+        <!-- Organizer / Family Photo Upload Button -->
+        <div class="flex flex-col items-center md:items-end gap-2 shrink-0">
+          <input type="file" id="gallery-upload-input" accept="image/*" multiple class="hidden" />
+          <button id="gallery-upload-btn" type="button" class="px-5 py-3 rounded-full bg-obsidian border border-goldPrimary/60 text-goldLight hover:bg-goldPrimary hover:text-royalBlack font-semibold text-xs sm:text-sm flex items-center gap-2.5 transition cursor-pointer shadow-lg">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            <span>Add / Upload Photos</span>
+          </button>
+          <span class="text-[11px] text-gray-500">Preview additional photos from your device</span>
+        </div>
+      </div>
+
+      <!-- Featured Honoree Portrait Banner Card -->
+      <div class="mb-8 rounded-3xl overflow-hidden border-2 border-goldPrimary/50 bg-obsidian gold-border-glow group cursor-pointer gallery-item" data-index="0">
+        <div class="grid grid-cols-1 lg:grid-cols-12 items-center">
+          <div class="lg:col-span-7 relative overflow-hidden bg-deepNavy/40 min-h-[260px] sm:min-h-[340px]">
+            <img
+              src="276764.jpg"
+              alt="Mr Adeeko Adeoye — 60th Birthday and Retirement Portrait Collage"
+              class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500"
+              onerror="this.onerror=null;this.src='https://placehold.co/900x520/0D1B3E/F3D06B?text=Mr+Adeeko+Adeoye+%E2%80%A2+60th+Birthday+%26+Retirement';"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-royalBlack/80 via-transparent to-transparent lg:hidden"></div>
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-royalBlack/80 border border-goldPrimary/50 text-[11px] uppercase tracking-widest text-goldLight font-semibold">
+              Featured Portrait
+            </span>
+          </div>
+          <div class="lg:col-span-5 p-6 sm:p-8 lg:p-10 flex flex-col justify-center">
+            <span class="text-xs uppercase tracking-[0.25em] text-goldLight font-semibold mb-2">60 Years of Grace</span>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mb-3">Mr Adeeko Adeoye</h3>
+            <p class="font-serif italic text-lg text-gray-200 leading-relaxed mb-5">
+              “Your wisdom, leadership and dedication continue to inspire and positively impact many lives.”
+            </p>
+            <div class="flex flex-wrap items-center gap-2 text-xs text-gray-400">
+              <span class="px-3 py-1 rounded-full bg-royalBlack border border-goldPrimary/30 text-goldLight">TESCOM Educator</span>
+              <span class="px-3 py-1 rounded-full bg-royalBlack border border-white/10">1967 – 2027</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Responsive 6-Slot Photo Grid -->
+      <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Dynamically populated by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Full-Screen Lightbox Modal -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/95 backdrop-blur-sm p-4 sm:p-6" role="dialog" aria-modal="true" aria-label="Photo Lightbox">
+    <!-- Close Button -->
+    <button id="lightbox-close" aria-label="Close Lightbox" class="absolute top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 rounded-full bg-obsidian/90 border border-goldPrimary/50 text-goldLight hover:bg-goldPrimary hover:text-royalBlack flex items-center justify-center transition cursor-pointer z-20">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+
+    <!-- Prev Button -->
+    <button id="lightbox-prev" aria-label="Previous Photo" class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-obsidian/90 border border-goldPrimary/50 text-goldLight hover:bg-goldPrimary hover:text-royalBlack flex items-center justify-center transition cursor-pointer z-20">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+      </svg>
+    </button>
+
+    <!-- Image & Caption Container -->
+    <div class="max-w-4xl w-full flex flex-col items-center">
+      <div class="relative w-full flex items-center justify-center max-h-[72vh] rounded-2xl overflow-hidden border border-goldPrimary/40 bg-obsidian">
+        <img id="lightbox-img" src="" alt="" class="max-h-[72vh] w-auto max-w-full object-contain" />
+      </div>
+      <div class="mt-4 text-center max-w-2xl px-4">
+        <p id="lightbox-caption" class="font-display text-base sm:text-lg font-bold text-white"></p>
+        <p id="lightbox-subcaption" class="text-xs sm:text-sm text-goldLight mt-1"></p>
+        <p id="lightbox-counter" class="text-[11px] uppercase tracking-widest text-gray-500 mt-2"></p>
+      </div>
+    </div>
+
+    <!-- Next Button -->
+    <button id="lightbox-next" aria-label="Next Photo" class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-obsidian/90 border border-goldPrimary/50 text-goldLight hover:bg-goldPrimary hover:text-royalBlack flex items-center justify-center transition cursor-pointer z-20">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+      </svg>
+    </button>
+  </div>
 
   <!-- 4. PROGRAM OF EVENT (ORDER OF EVENTS) -->
   <section id="program" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-obsidian/50 border-b border-goldPrimary/15">
@@ -991,6 +1090,194 @@
       });
 
       renderWishes();
+
+      // ---------------------------------------------------------
+      // 7. PHOTO GALLERY, LOCAL UPLOAD PREVIEW & LIGHTBOX
+      // ---------------------------------------------------------
+      const galleryPhotos = [
+        {
+          src: '276764.jpg',
+          fallback: 'https://placehold.co/900x520/0D1B3E/F3D06B?text=Mr+Adeeko+Adeoye+%E2%80%A2+60th+Birthday+%26+Retirement',
+          caption: 'Mr Adeeko Adeoye — A Life of Impact',
+          subcaption: 'Featured 60th Birthday & Statutory Retirement Portrait Collage'
+        },
+        {
+          src: 'https://placehold.co/800x600/121318/D4AF37?text=Celebrating+60+Years+of+Grace',
+          fallback: 'https://placehold.co/800x600/121318/D4AF37?text=Celebrating+60+Years+of+Grace',
+          caption: 'Celebrating 60 Years of Grace',
+          subcaption: 'Upload a favorite studio portrait here'
+        },
+        {
+          src: 'https://placehold.co/800x600/0D1B3E/F3D06B?text=Meritorious+Service+at+TESCOM',
+          fallback: 'https://placehold.co/800x600/0D1B3E/F3D06B?text=Meritorious+Service+at+TESCOM',
+          caption: 'Meritorious Service at TESCOM',
+          subcaption: 'Ogun State Teaching Service Commission'
+        },
+        {
+          src: 'https://placehold.co/800x600/121318/F3D06B?text=Mentoring+Generations',
+          fallback: 'https://placehold.co/800x600/121318/F3D06B?text=Mentoring+Generations',
+          caption: 'Mentoring Generations',
+          subcaption: 'Anglican Grammar School Senior'
+        },
+        {
+          src: 'https://placehold.co/800x600/0B0B0D/D4AF37?text=Family+%26+Cherished+Moments',
+          fallback: 'https://placehold.co/800x600/0B0B0D/D4AF37?text=Family+%26+Cherished+Moments',
+          caption: 'Family & Cherished Moments',
+          subcaption: 'With love, respect and appreciation'
+        },
+        {
+          src: 'https://placehold.co/800x600/0D1B3E/D4AF37?text=Leadership+%26+Integrity',
+          fallback: 'https://placehold.co/800x600/0D1B3E/D4AF37?text=Leadership+%26+Integrity',
+          caption: 'Leadership & Integrity',
+          subcaption: 'A legacy of excellence in education'
+        },
+        {
+          src: 'https://placehold.co/800x600/121318/FACC15?text=A+Life+of+Impact+%E2%80%A2+1967-2027',
+          fallback: 'https://placehold.co/800x600/121318/FACC15?text=A+Life+of+Impact+%E2%80%A2+1967-2027',
+          caption: 'A Life of Impact',
+          subcaption: 'Monday, 11th January 2027'
+        }
+      ];
+
+      const galleryGrid = document.getElementById('gallery-grid');
+      const uploadBtn = document.getElementById('gallery-upload-btn');
+      const uploadInput = document.getElementById('gallery-upload-input');
+
+      const lightboxModal = document.getElementById('lightbox-modal');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxCaption = document.getElementById('lightbox-caption');
+      const lightboxSubcaption = document.getElementById('lightbox-subcaption');
+      const lightboxCounter = document.getElementById('lightbox-counter');
+      const lightboxClose = document.getElementById('lightbox-close');
+      const lightboxPrev = document.getElementById('lightbox-prev');
+      const lightboxNext = document.getElementById('lightbox-next');
+
+      let currentPhotoIndex = 0;
+
+      function renderGallery() {
+        // Skip index 0 because it is displayed in the large Featured Portrait Banner above
+        const gridItems = galleryPhotos.slice(1);
+        galleryGrid.innerHTML = gridItems
+          .map(
+            (photo, idx) => `
+            <figure class="group relative rounded-2xl overflow-hidden bg-obsidian border border-goldPrimary/35 hover:border-goldLight transition cursor-pointer gallery-item" data-index="${idx + 1}">
+              <div class="aspect-[4/3] w-full overflow-hidden bg-royalBlack">
+                <img
+                  src="${photo.src}"
+                  alt="${escapeHTML(photo.caption)}"
+                  class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500"
+                  onerror="this.onerror=null;this.src='${photo.fallback}';"
+                />
+              </div>
+              <figcaption class="p-4 border-t border-goldPrimary/20 bg-obsidian">
+                <h4 class="font-display text-sm sm:text-base font-bold text-white truncate">${escapeHTML(photo.caption)}</h4>
+                <p class="text-xs text-gray-400 mt-0.5 truncate">${escapeHTML(photo.subcaption)}</p>
+              </figcaption>
+              <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-royalBlack/75 border border-goldPrimary/40 text-goldLight flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7" />
+                </svg>
+              </span>
+            </figure>
+          `
+          )
+          .join('');
+
+        // Bind click listeners for lightbox on both featured banner and grid items
+        document.querySelectorAll('.gallery-item').forEach((el) => {
+          el.addEventListener('click', () => {
+            const idx = parseInt(el.getAttribute('data-index'), 10);
+            openLightbox(idx);
+          });
+        });
+      }
+
+      function openLightbox(index) {
+        currentPhotoIndex = index;
+        updateLightboxContent();
+        lightboxModal.classList.remove('hidden');
+        lightboxModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        lightboxModal.classList.add('hidden');
+        lightboxModal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      function updateLightboxContent() {
+        const photo = galleryPhotos[currentPhotoIndex];
+        lightboxImg.src = photo.src;
+        lightboxImg.alt = photo.caption;
+        lightboxImg.onerror = () => {
+          lightboxImg.onerror = null;
+          lightboxImg.src = photo.fallback;
+        };
+        lightboxCaption.textContent = photo.caption;
+        lightboxSubcaption.textContent = photo.subcaption;
+        lightboxCounter.textContent = `Photo ${currentPhotoIndex + 1} of ${galleryPhotos.length}`;
+      }
+
+      function showNextPhoto() {
+        currentPhotoIndex = (currentPhotoIndex + 1) % galleryPhotos.length;
+        updateLightboxContent();
+      }
+
+      function showPrevPhoto() {
+        currentPhotoIndex = (currentPhotoIndex - 1 + galleryPhotos.length) % galleryPhotos.length;
+        updateLightboxContent();
+      }
+
+      lightboxClose.addEventListener('click', closeLightbox);
+      lightboxNext.addEventListener('click', showNextPhoto);
+      lightboxPrev.addEventListener('click', showPrevPhoto);
+
+      lightboxModal.addEventListener('click', (e) => {
+        if (e.target === lightboxModal) closeLightbox();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (lightboxModal.classList.contains('hidden')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowRight') showNextPhoto();
+        if (e.key === 'ArrowLeft') showPrevPhoto();
+      });
+
+      // Handle multiple local photo uploads for organizer preview
+      uploadBtn.addEventListener('click', () => {
+        uploadInput.click();
+      });
+
+      uploadInput.addEventListener('change', (e) => {
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+
+        let loadedCount = 0;
+        files.forEach((file) => {
+          if (!file.type.startsWith('image/')) return;
+          const reader = new FileReader();
+          reader.onload = (event) => {
+            const cleanName = file.name.replace(/\.[^/.]+$/, '').replace(/[-_]+/g, ' ');
+            galleryPhotos.push({
+              src: event.target.result,
+              fallback: event.target.result,
+              caption: cleanName || 'Celebration Moment',
+              subcaption: 'Uploaded Preview Photo'
+            });
+            loadedCount++;
+            if (loadedCount === files.length) {
+              renderGallery();
+              showToast(`${loadedCount} photo${loadedCount > 1 ? 's' : ''} added to the gallery!`);
+            }
+          };
+          reader.readAsDataURL(file);
+        });
+
+        uploadInput.value = '';
+      });
+
+      renderGallery();
     });
   </script>
 </body>
