@@ -478,9 +478,9 @@
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
             </svg>
-            <span>Add / Upload Photos</span>
+            <span>Preview Photos from Device</span>
           </button>
-          <span class="text-[11px] text-gray-500">Preview additional photos from your device</span>
+          <span class="text-[11px] text-gray-500">Temporary preview on this device only</span>
         </div>
       </div>
 
@@ -849,47 +849,153 @@
       // ---------------------------------------------------------
       // 7. PHOTO GALLERY, PERMANENT STORAGE & LIGHTBOX
       // ---------------------------------------------------------
-      // To make photos permanent for ALL visitors on Vercel:
-      // 1. Create a folder named "images" next to index.html.
-      // 2. Upload your photos into it (e.g., photo1.jpg, photo2.jpg).
-      // 3. Add them to the PERMANENT_IMAGES list below and redeploy.
+      // These images are committed to the repository and are served to every visitor.
+      // To add or remove permanent photos, update this manifest and redeploy.
       const PERMANENT_IMAGES = [
-        // Example:
-        // { src: 'images/photo1.jpg', caption: 'Mr Adeeko Adeoye', subcaption: '60th Birthday Portrait' },
+              {
+                      "src": "images/IMG-20261222-WA0069.jpg",
+                      "caption": "Celebration Memory 01",
+                      "subcaption": "Memories & milestones"
+              },
+              {
+                      "src": "images/IMG-20261222-WA0070.jpg",
+                      "caption": "Celebration Memory 02",
+                      "subcaption": "Memories & milestones"
+              },
+              {
+                      "src": "images/IMG-20261222-WA0071.jpg",
+                      "caption": "Celebration Memory 03",
+                      "subcaption": "Memories & milestones"
+              },
+              {
+                      "src": "images/IMG-20261222-WA0072.jpg",
+                      "caption": "Celebration Memory 04",
+                      "subcaption": "Memories & milestones"
+              },
+              {
+                      "src": "images/IMG-20261222-WA0073.jpg",
+                      "caption": "Celebration Memory 05",
+                      "subcaption": "Memories & milestones"
+              },
+              {
+                      "src": "images/IMG-20261222-WA0074.jpg",
+                      "caption": "Celebration Memory 06",
+                      "subcaption": "Memories & milestones"
+              },
+              {
+                      "src": "images/IMG-20261222-WA0075.jpg",
+                      "caption": "Celebration Memory 07",
+                      "subcaption": "Memories & milestones"
+              },
+              {
+                      "src": "images/IMG-20261222-WA0076.jpg",
+                      "caption": "Celebration Memory 08",
+                      "subcaption": "Memories & milestones"
+              },
+              {
+                      "src": "images/IMG-20261222-WA0077.jpg",
+                      "caption": "Celebration Memory 09",
+                      "subcaption": "Memories & milestones"
+              },
+              {
+                      "src": "images/IMG-20261222-WA0078.jpg",
+                      "caption": "Celebration Memory 10",
+                      "subcaption": "Memories & milestones"
+              },
+              {
+                      "src": "images/IMG-20261222-WA0093.jpg",
+                      "caption": "Celebration Memory 11",
+                      "subcaption": "Memories & milestones"
+              },
+              {
+                      "src": "images/IMG-20261222-WA0094.jpg",
+                      "caption": "Celebration Memory 12",
+                      "subcaption": "Memories & milestones"
+              },
+              {
+                      "src": "images/IMG-20261222-WA0095.jpg",
+                      "caption": "Celebration Memory 13",
+                      "subcaption": "Memories & milestones"
+              },
+              {
+                      "src": "images/IMG-20261222-WA0096.jpg",
+                      "caption": "Celebration Memory 14",
+                      "subcaption": "Memories & milestones"
+              },
+              {
+                      "src": "images/IMG-20261222-WA0097.jpg",
+                      "caption": "Celebration Memory 15",
+                      "subcaption": "Memories & milestones"
+              },
+              {
+                      "src": "images/IMG-20261222-WA0098.jpg",
+                      "caption": "Celebration Memory 16",
+                      "subcaption": "Memories & milestones"
+              },
+              {
+                      "src": "images/IMG-20261222-WA0099.jpg",
+                      "caption": "Celebration Memory 17",
+                      "subcaption": "Memories & milestones"
+              },
+              {
+                      "src": "images/IMG-20261222-WA0100.jpg",
+                      "caption": "Celebration Memory 18",
+                      "subcaption": "Memories & milestones"
+              },
+              {
+                      "src": "images/IMG-20261222-WA0101.jpg",
+                      "caption": "Celebration Memory 19",
+                      "subcaption": "Memories & milestones"
+              },
+              {
+                      "src": "images/IMG-20261222-WA0102.jpg",
+                      "caption": "Celebration Memory 20",
+                      "subcaption": "Memories & milestones"
+              },
+              {
+                      "src": "images/IMG-20261222-WA0103.jpg",
+                      "caption": "Celebration Memory 21",
+                      "subcaption": "Memories & milestones"
+              },
+              {
+                      "src": "images/photo1.jpg",
+                      "caption": "Celebration Memory 22",
+                      "subcaption": "Memories & milestones"
+              },
+              {
+                      "src": "images/photo2.jpg",
+                      "caption": "Celebration Memory 23",
+                      "subcaption": "Memories & milestones"
+              },
+              {
+                      "src": "images/photo3.jpg",
+                      "caption": "Celebration Memory 24",
+                      "subcaption": "Memories & milestones"
+              },
+              {
+                      "src": "images/photo4.jpg",
+                      "caption": "Celebration Memory 25",
+                      "subcaption": "Memories & milestones"
+              },
+              {
+                      "src": "images/photo5.jpg",
+                      "caption": "Celebration Memory 26",
+                      "subcaption": "Memories & milestones"
+              },
+              {
+                      "src": "images/photo6.jpg",
+                      "caption": "Celebration Memory 27",
+                      "subcaption": "Memories & milestones"
+              }
       ];
 
-      const GALLERY_STORAGE_KEY = 'adeeko_adeoye_60th_gallery_v1';
-
-      function loadGalleryPhotos() {
-        try {
-          const saved = localStorage.getItem(GALLERY_STORAGE_KEY);
-          const localPhotos = saved ? JSON.parse(saved) : [];
-          const validLocal = Array.isArray(localPhotos) ? localPhotos : [];
-          return [
-            ...PERMANENT_IMAGES.map((img) => ({
-              ...img,
-              fallback: img.src,
-              permanent: true,
-            })),
-            ...validLocal,
-          ];
-        } catch (e) {
-          return [...PERMANENT_IMAGES];
-        }
-      }
-
-      function saveGalleryPhotos() {
-        try {
-          const localOnly = galleryPhotos.filter((p) => !p.permanent);
-          localStorage.setItem(GALLERY_STORAGE_KEY, JSON.stringify(localOnly));
-          return true;
-        } catch (e) {
-          showToast('Storage is full — please upload smaller or fewer photos.');
-          return false;
-        }
-      }
-
-      const galleryPhotos = loadGalleryPhotos();
+      // Repository images are shared by every visitor. Device uploads below are
+      // temporary previews kept only in memory for the current browser session.
+      const galleryPhotos = PERMANENT_IMAGES.map((img) => ({
+        ...img,
+        fallback: img.src,
+        permanent: true,
+      }));
 
       const galleryGrid = document.getElementById('gallery-grid');
       const uploadBtn = document.getElementById('gallery-upload-btn');
@@ -923,26 +1029,28 @@
             <figure class="group relative rounded-2xl overflow-hidden bg-obsidian border border-goldPrimary/35 hover:border-goldLight transition cursor-pointer gallery-item" data-index="${idx}">
               <div class="aspect-[4/3] w-full overflow-hidden bg-royalBlack">
                 <img
-                  src="${photo.src}"
+                  src="${escapeHTML(photo.src)}"
                   alt="${escapeHTML(photo.caption)}"
+                  loading="lazy"
+                  decoding="async"
                   class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500"
-                  onerror="this.onerror=null;this.src='${photo.fallback}';"
                 />
               </div>
               <figcaption class="p-4 border-t border-goldPrimary/20 bg-obsidian">
                 <h4 class="font-display text-sm sm:text-base font-bold text-white truncate">${escapeHTML(photo.caption)}</h4>
                 <p class="text-xs text-gray-400 mt-0.5 truncate">${escapeHTML(photo.subcaption)}</p>
               </figcaption>
+              ${photo.permanent ? "" : `
               <button
                 type="button"
-                aria-label="Remove photo"
+                aria-label="Remove temporary preview"
                 data-remove-index="${idx}"
                 class="gallery-remove-btn absolute top-3 left-3 w-8 h-8 rounded-full bg-royalBlack/80 border border-red-400/50 text-red-300 hover:bg-red-600 hover:text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition cursor-pointer z-10"
               >
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
                 </svg>
-              </button>
+              </button>` : ""}
               <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-royalBlack/75 border border-goldPrimary/40 text-goldLight flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7" />
@@ -958,10 +1066,10 @@
           btn.addEventListener('click', (e) => {
             e.stopPropagation();
             const removeIdx = parseInt(btn.getAttribute('data-remove-index'), 10);
+            if (galleryPhotos[removeIdx]?.permanent) return;
             galleryPhotos.splice(removeIdx, 1);
-            saveGalleryPhotos();
             renderGallery();
-            showToast('Photo removed from gallery.');
+            showToast('Temporary preview removed.');
           });
         });
 
@@ -1026,38 +1134,47 @@
         if (e.key === 'ArrowLeft') showPrevPhoto();
       });
 
-      // Handle multiple local photo uploads for organizer preview
-      uploadBtn.addEventListener('click', () => {
-        uploadInput.click();
-      });
+      // Device uploads are temporary previews in this browser session only.
+      uploadBtn.addEventListener('click', () => uploadInput.click());
 
-      uploadInput.addEventListener('change', (e) => {
-        const files = Array.from(e.target.files || []);
-        if (!files.length) return;
-
-        let loadedCount = 0;
-        files.forEach((file) => {
-          if (!file.type.startsWith('image/')) return;
+      function readImageAsDataUrl(file) {
+        return new Promise((resolve, reject) => {
           const reader = new FileReader();
-          reader.onload = (event) => {
-            const cleanName = file.name.replace(/\.[^/.]+$/, '').replace(/[-_]+/g, ' ');
-            galleryPhotos.push({
-              src: event.target.result,
-              fallback: event.target.result,
-              caption: cleanName || 'Celebration Moment',
-              subcaption: 'Saved Gallery Photo'
-            });
-            loadedCount++;
-            if (loadedCount === files.length) {
-              saveGalleryPhotos();
-              renderGallery();
-              showToast(`${loadedCount} photo${loadedCount > 1 ? 's' : ''} saved permanently to the gallery!`);
-            }
-          };
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = () => reject(new Error('Unable to read image.'));
           reader.readAsDataURL(file);
         });
+      }
 
-        uploadInput.value = '';
+      uploadInput.addEventListener('change', async (e) => {
+        const selectedFiles = Array.from(e.target.files || []);
+        const imageFiles = selectedFiles.filter((file) => file.type.startsWith('image/'));
+        if (!imageFiles.length) {
+          showToast('Please choose valid image files.');
+          uploadInput.value = '';
+          return;
+        }
+
+        try {
+          const previews = await Promise.all(imageFiles.map(async (file) => {
+            const dataUrl = await readImageAsDataUrl(file);
+            const cleanName = file.name.replace(/\.[^/.]+$/, '').replace(/[-_]+/g, ' ');
+            return {
+              src: dataUrl,
+              fallback: dataUrl,
+              caption: cleanName || 'Celebration Moment',
+              subcaption: 'Temporary device preview',
+              permanent: false,
+            };
+          }));
+          galleryPhotos.push(...previews);
+          renderGallery();
+          showToast(`${previews.length} temporary preview${previews.length > 1 ? 's' : ''} added on this device.`);
+        } catch (error) {
+          showToast('One or more images could not be loaded.');
+        } finally {
+          uploadInput.value = '';
+        }
       });
 
       renderGallery();
