@@ -849,24 +849,39 @@
       // ---------------------------------------------------------
       // 7. PHOTO GALLERY, PERMANENT STORAGE & LIGHTBOX
       // ---------------------------------------------------------
+      // To make photos permanent for ALL visitors on Vercel:
+      // 1. Create a folder named "images" next to index.html.
+      // 2. Upload your photos into it (e.g., photo1.jpg, photo2.jpg).
+      // 3. Add them to the PERMANENT_IMAGES list below and redeploy.
+      const PERMANENT_IMAGES = [
+        // Example:
+        // { src: 'images/photo1.jpg', caption: 'Mr Adeeko Adeoye', subcaption: '60th Birthday Portrait' },
+      ];
+
       const GALLERY_STORAGE_KEY = 'adeeko_adeoye_60th_gallery_v1';
 
       function loadGalleryPhotos() {
         try {
           const saved = localStorage.getItem(GALLERY_STORAGE_KEY);
-          if (saved) {
-            const parsed = JSON.parse(saved);
-            if (Array.isArray(parsed)) return parsed;
-          }
+          const localPhotos = saved ? JSON.parse(saved) : [];
+          const validLocal = Array.isArray(localPhotos) ? localPhotos : [];
+          return [
+            ...PERMANENT_IMAGES.map((img) => ({
+              ...img,
+              fallback: img.src,
+              permanent: true,
+            })),
+            ...validLocal,
+          ];
         } catch (e) {
-          // Ignore storage read errors
+          return [...PERMANENT_IMAGES];
         }
-        return [];
       }
 
       function saveGalleryPhotos() {
         try {
-          localStorage.setItem(GALLERY_STORAGE_KEY, JSON.stringify(galleryPhotos));
+          const localOnly = galleryPhotos.filter((p) => !p.permanent);
+          localStorage.setItem(GALLERY_STORAGE_KEY, JSON.stringify(localOnly));
           return true;
         } catch (e) {
           showToast('Storage is full — please upload smaller or fewer photos.');
